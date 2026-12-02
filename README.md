@@ -1,69 +1,66 @@
-# React + TypeScript + Vite
+# FormationMap
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack web app that lets choreographers plan dance formations on a digital stage instead of paper notes, then play them back as a sequence.
 
-Currently, two official plugins are available:
+<!-- Add a screenshot or GIF of the canvas here, e.g. ![FormationMap canvas](docs/screenshot.png) -->
+<!-- Live demo: coming soon (Vercel) -->
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Why I built it
 
-## Expanding the ESLint configuration
+Choreographers usually track formations and transitions in paper notes. When one small change happens partway through a weeks-long project, every page after it has to be redrawn by hand, and assistants end up working from messy, out-of-date copies. FormationMap keeps the whole piece in one editable, digital place.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default tseslint.config([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+- **Accounts:** sign up and log in with Supabase Auth. Each user's projects are private to them.
+- **Projects:** create, rename and delete projects from a dashboard.
+- **Formations:** save, delete and step through formations within a project.
+- **Dancers on the canvas:** add, move, rotate and delete dancers on a gridded stage, with snapping and direction arrows showing which way each dancer faces.
+- **Playback:** animate the transitions between formations, or jump straight to a specific formation.
+- **Light/dark mode.**
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Tech stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Vite |
+| Canvas | react-konva (HTML5 Canvas) |
+| Styling | Tailwind CSS, shadcn/ui, MUI |
+| Routing | React Router (with protected routes) |
+| Auth | Supabase Auth |
+| Database | Supabase (PostgreSQL): `projects` and `formations` tables |
+
+## Running it locally
+
+**Prerequisites:** Node.js 18+ and a free [Supabase](https://supabase.com) project.
+
+```bash
+git clone https://github.com/Lsimoni1/FormationMap.git
+cd FormationMap
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Create a `.env` file in the project root:
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
-
-export default tseslint.config([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
 ```
+VITE_SUPABASE_URL=your-project-url
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+Then start the dev server:
+
+```bash
+npm run dev
+```
+
+## Design notes
+
+I keep a running log of technical decisions and the trade-offs behind them:
+
+- [`docs/OVERVIEW.md`](docs/OVERVIEW.md): problem statement, target users and architecture
+- [`docs/DECISIONS.md`](docs/DECISIONS.md): decision log (for example, why theme preference lives in localStorage instead of the database)
+
+## What's next
+
+- Deploy to Vercel
+- Share projects with assistants and dancers (view-only links)
+- Export formations as images or PDF
